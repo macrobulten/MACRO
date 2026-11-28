@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orman Hayatta Kalma</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <symbol id="icon-wood" viewBox="0 0 16 16"><rect x="2" y="2" width="4" height="12" fill="#8B4513"/><rect x="2" y="2" width="4" height="2" fill="#A0522D"/><rect x="2" y="12" width="4" height="2" fill="#A0522D"/></symbol>
+    <symbol id="icon-stone" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#7F8C8D"/><circle cx="8" cy="8" r="4" fill="#95A5A6"/></symbol>
+    <symbol id="icon-vines" viewBox="0 0 16 16"><path d="M4 8 Q6 4 8 8 Q10 12 12 8" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="8" r="1" fill="#2E7D32"/></symbol>
+    <symbol id="icon-fish" viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="3" fill="#2196F3"/><polygon points="13,8 16,5 16,11" fill="#2196F3"/><circle cx="6" cy="8" r="1" fill="#000"/></symbol>
+    <symbol id="icon-fire" viewBox="0 0 16 16"><path d="M8 2 Q6 6 8 10 Q10 6 8 2" fill="#FF4500"/><path d="M8 4 Q7 7 8 10 Q9 7 8 4" fill="#FFA500"/></symbol>
+    <symbol id="icon-campfire" viewBox="0 0 16 16"><rect x="6" y="12" width="4" height="4" fill="#5D4037"/><path d="M8 2 Q6 8 8 12 Q10 8 8 2" fill="#FF4500" opacity="0.9"/></symbol>
+    <symbol id="icon-shelter" viewBox="0 0 16 16"><rect x="2" y="8" width="12" height="6" fill="#D2B48C"/><polygon points="2,8 8,2 14,8" fill="#8B4513"/></symbol>
+    <symbol id="icon-crown" viewBox="0 0 16 16"><path d="M2 12 L4 8 L6 12 L8 8 L10 12 L12 8 L14 12 Z" fill="#FFD700"/></symbol>
+    <symbol id="icon-tent" viewBox="0 0 16 16"><polygon points="2,12 8,4 14,12" fill="#D2B48C"/><rect x="2" y="12" width="12" height="4" fill="#CD853F"/></symbol>
+    <symbol id="icon-axe" viewBox="0 0 16 16"><rect x="7" y="2" width="2" height="8" fill="#8B4513"/><rect x="9" y="8" width="5" height="3" fill="#7F8C8D"/></symbol>
+    <symbol id="icon-pickaxe" viewBox="0 0 16 16"><line x1="8" y1="4" x2="8" y2="12" stroke="#7F8C8D" stroke-width="2"/><line x1="6" y1="6" x2="10" y2="10" stroke="#7F8C8D" stroke-width="2"/></symbol>
+    <symbol id="icon-bow" viewBox="0 0 16 16"><path d="M4 8 Q2 4 2 8 Q2 12 4 8" fill="none" stroke="#8B4513" stroke-width="2"/><line x1="4" y1="8" x2="12" y2="8" stroke="#FFD700" stroke-width="1"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 16 16"><path d="M8 2 C4 2 2 6 2 10 L8 16 L14 10 C14 6 12 2 8 2 Z" fill="#CF6679"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 16 16"><path d="M8 14 C4 14 2 10 2 6 C2 4 4 2 8 2 C12 2 14 4 14 6 C14 10 12 14 8 14 Z" fill="#CF6679"/></symbol>
+    <symbol id="icon-heat" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="#FF9800"/></symbol>
+    <symbol id="icon-water" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="#2196F3"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#BB86FC" stroke-width="2"/><line x1="8" y1="8" x2="8" y2="3" stroke="#BB86FC" stroke-width="2"/></symbol>
+    <symbol id="icon-tree" viewBox="0 0 16 16"><rect x="7" y="10" width="2" height="6" fill="#5D4037"/><circle cx="8" cy="6" r="5" fill="#1B5E20"/></symbol>
+    <symbol id="icon-lake" viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="7" ry="4" fill="#2196F3"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4" fill="#FFD700"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4" fill="#BB86FC"/></symbol>
+    <symbol id="icon-leaf" viewBox="0 0 16 16"><path d="M2 8 Q8 2 14 8 Q8 14 2 8" fill="#4CAF50"/></symbol>
+  </svg>
+<body>
+
+<div id="ui">
+  <!-- ===== ANA EKRAN ===== -->
+  <div id="app" class="app">
+
+    <!-- Üst Harita (sinematik, tam genişlik) -->
+    <div id="map-container" class="map-container">
+      <!-- HUD: Sol Üst -->
+      <div id="hud" class="hud-panel">
+        <div class="hud-row">
+          <span class="hud-label">📅 Gün</span>
+          <span id="hud-day" class="hud-val">1</span>
+          <span class="hud-label">🕐 Saat</span>
+          <span id="hud-time" class="hud-val">06:00</span>
+          <span class="hud-label">🍂 Mevsim</span>
+          <span id="hud-season" class="hud-val">İlkbahar</span>
+        </div>
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <div class="hud-stat-row">
+              <span class="hud-icon">⚡</span>
+              <span class="hud-name">Enerji</span>
+              <span id="hud-energy-val" class="hud-val">200</span><span class="hud-max">/200</span>
+            </div>
+            <div class="hud-bar"><div id="hud-bar-energy" class="hud-bar-fill enerji"></div></div>
+          </div>
+          <div class="hud-stat">
+            <div class="hud-stat-row">
+              <span class="hud-icon">🍖</span>
+              <span class="hud-name">Açlık</span>
+              <span id="hud-hunger-val" class="hud-val">200</span><span class="hud-max">/200</span>
+              <span class="hud-threshold">(−80)</span>
+            </div>
+            <div class="hud-bar"><div id="hud-bar-hunger" class="hud-bar-fill aciklik"></div></div>
+          </div>
+          <div class="hud-stat">
+            <div class="hud-stat-row">
+              <span class="hud-icon">🌡️</span>
+              <span class="hud-name">Isı</span>
+              <span id="hud-heat-val" class="hud-val">80</span><span class="hud-max">/100</span>
+            </div>
+            <div class="hud-bar"><div id="hud-bar-heat" class="hud-bar-fill isi"></div></div>
+          </div>
+          <div class="hud-stat">
+            <div class="hud-stat-row">
+              <span class="hud-icon">💧</span>
+              <span class="hud-name">Nem</span>
+              <span id="hud-humidity-val" class="hud-val">0</span><span class="hud-max">%</span>
+            </div>
+            <div class="hud-bar"><div id="hud-bar-humidity" class="hud-bar-fill nem"></div></div>
+          </div>
+        </div>
+        <div class="hud-badges">
+          <div class="hud-badge" id="hud-badge-shelter">🏠 Barınak: Yok</div>
+          <div class="hud-badge" id="hud-badge-fire">🔥 Ateş: Söndü</div>
+        </div>
+      </div>
+
+      <!-- Ayarlar / Kayıt: Sağ Üst -->
+      <div id="settings-btn-wrap" class="settings-wrap">
+        <button id="btn-settings" class="settings-btn" title="Ayarlar / Kayıt">⚙️</button>
+      </div>
+
+      <!-- Harita SVG -->
+      <svg id="game-map" class="game-map" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="map-sky-morning" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFB74D"/>
+            <stop offset="60%" stop-color="#87CEEB"/>
+            <stop offset="100%" stop-color="#4CAF50"/>
+          </linearGradient>
+          <linearGradient id="map-sky-noon" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#87CEEB"/>
+            <stop offset="100%" stop-color="#2E7D32"/>
+          </linearGradient>
+          <linearGradient id="map-sky-evening" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF8A65"/>
+            <stop offset="40%" stop-color="#FFB74D"/>
+            <stop offset="100%" stop-color="#3E2723"/>
+          </linearGradient>
+          <linearGradient id="map-sky-night" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0A0A1A"/>
+            <stop offset="100%" stop-color="#001520"/>
+          </linearGradient>
+          <radialGradient id="map-sun-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF176" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#FFD700" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="map-glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Yıldızlar (gece) -->
+        <g id="stars">
+          <circle cx="120" cy="90" r="1.2" fill="#FFFFFF" opacity="0.8"/>
+          <circle cx="280" cy="60" r="1" fill="#FFFFFF" opacity="0.6"/>
+          <circle cx="420" cy="100" r="1.4" fill="#FFFFFF" opacity="0.9"/>
+          <circle cx="580" cy="70" r="1" fill="#FFFFFF" opacity="0.5"/>
+          <circle cx="720" cy="110" r="1.2" fill="#FFFFFF" opacity="0.7"/>
+          <circle cx="860" cy="50" r="1" fill="#FFFFFF" opacity="0.4"/>
+          <circle cx="940" cy="130" r="1.3" fill="#FFFFFF" opacity="0.8"/>
+          <circle cx="180" cy="150" r="0.8" fill="#FFFFFF" opacity="0.5"/>
+          <circle cx="350" cy="180" r="1.1" fill="#FFFFFF" opacity="0.7"/>
+          <circle cx="620" cy="160" r="0.9" fill="#FFFFFF" opacity="0.6"/>
+          <circle cx="790" cy="190" r="1" fill="#FFFFFF" opacity="0.5"/>
+          <circle cx="880" cy="210" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+        </g>
+
+        <!-- Rüzgarlı / Yağmurlu overlay -->
+        <g id="map-weather" class="weather-layer hidden"></g>
+
+        <!-- Su dalgası (göl) -->
+        <g id="map-water-anim" class="water-anim"></g>
+
+        <!-- Zemin -->
+        <rect id="map-ground" width="1000" height="600" fill="#3E6A3E"/>
+
+        <!-- Gökyüzü -->
+        <rect id="map-sky" width="1000" height="300" fill="url(#map-sky-noon)"/>
+        <circle id="map-sun" cx="200" cy="80" r="45" fill="#FFD700" opacity="0.95"/>
+        <circle id="map-sun-glow" cx="200" cy="80" r="70" fill="url(#map-sun-glow)"/>
+
+        <!-- Bölge: Orman (sol) -->
+        <g id="map-region-forest" class="map-region clickable-region" data-id="forest" cursor="pointer">
+          <g fill="#1B5E20">
+            <path d="M60 420 Q130 200 200 420 T340 420"/>
+            <path d="M380 420 Q450 240 520 420 T600 420"/>
+            <path d="M660 420 Q730 180 800 420 T940 420"/>
+          </g>
+          <rect x="680" y="460" width="260" height="120" fill="#2E5B2E" opacity="0.9"/>
+          <text x="810" y="515" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="bold">🌲 ORMAN</text>
+          <text x="810" y="538" text-anchor="middle" font-size="12" fill="#E8E8E8">Odun • Taş • Sarmaşık • Av</text>
+          <rect x="60" y="455" width="130" height="90" fill="#5D4037" opacity="0.85"/>
+          <text x="125" y="500" text-anchor="middle" font-size="14" fill="#FFFFFF">🪵 Odun</text>
+          <circle cx="720" cy="460" r="30" fill="#9E9E9E" opacity="0.9"/>
+          <text x="720" y="468" text-anchor="middle" font-size="14" fill="#FFFFFF">🪨 Taş</text>
+          <path d="M460 420 Q510 260 560 420" fill="none" stroke="#4CAF50" stroke-width="10" stroke-linecap="round"/>
+          <text x="510" y="438" text-anchor="middle" font-size="13" fill="#FFFFFF">🌿 Sarmaşık</text>
+        </g>
+
+        <!-- Bölge: Kamp (alt orta) -->
+        <g id="map-region-camp" class="map-region clickable-region" data-id="camp" cursor="pointer">
+          <rect x="330" y="430" width="340" height="140" fill="#D2B48C" opacity="0.95"/>
+          <rect x="370" y="440" width="260" height="100" fill="#5D4037" stroke="#3E2723" stroke-width="2"/>
+          <text x="500" y="492" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="bold">🏕️ KAMP</text>
+          <text x="500" y="515" text-anchor="middle" font-size="12" fill="#E8E8E8">Barınak • Ateş • Dinlenme</text>
+          <circle cx="500" cy="545" r="38" id="map-fire-visual" fill="#4A4A4A"/>
+          <text x="500" y="555" text-anchor="middle" font-size="15" fill="#FFEB3B">🔥 Ateş</text>
+        </g>
+
+        <!-- Bölge: Göl (sağ) -->
+        <g id="map-region-lake" class="map-region clickable-region" data-id="lake" cursor="pointer">
+          <ellipse cx="860" cy="280" rx="240" ry="70" fill="#5A9BD4" opacity="0.7"/>
+          <ellipse cx="860" cy="280" rx="200" ry="50" fill="#4682B4" opacity="0.5"/>
+          <text x="860" y="285" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="bold">🌊 GÖL</text>
+          <text x="860" y="310" text-anchor="middle" font-size="12" fill="#E8E8E8">Olta • Balık • Branda</text>
+          <circle cx="860" cy="340" r="45" fill="#29B6F6" opacity="0.8"/>
+          <text x="860" y="350" text-anchor="middle" font-size="15" fill="#FFFFFF">🎣 Su / Olta</text>
+        </g>
+      </svg>
+
+      <!-- Harita üzerinde görünür olan pansiyon: durgun alt kısım (eylem panelleri) -->
+    </div>
+
+    <!-- ===== ALT PANELLER ===== -->
+    <div id="bottom-panels" class="bottom-panels">
+
+      <!-- Envanter -->
+      <div class="panel" id="inventory-panel">
+        <div class="panel-title">🎒 Envanter</div>
+        <div id="inventory-grid"></div>
+        <div id="weight-info">Ağırlık: 0 / 40 kg</div>
+      </div>
+
+      <!-- Eylemler (lokasyona özgü) -->
+      <div class="panel" id="action-panel">
+        <div class="panel-title">⚡ Aksiyonlar</div>
+        <div id="action-buttons"></div>
+      </div>
+
+      <!-- Üretim (Craft) — Fire'dan ayrı -->
+      <div class="panel" id="crafting-panel">
+        <div class="panel-title">🔨 Üretim (Craft)</div>
+        <div id="crafting-buttons"></div>
+      </div>
+
+      <!-- Ateş Yönet — Craft'tan ayrı -->
+      <div class="panel" id="fire-panel">
+        <div class="panel-title">🔥 Ateş Yönet</div>
+        <div id="fire-buttons"></div>
+      </div>
+
+      <!-- Günlük -->
+      <div class="panel" id="log-panel">
+        <div class="panel-title">📜 Günlük</div>
+        <div id="log-messages"></div>
+      </div>
+
+    </div>
+
+    <!-- Aksiyon modalı -->
+    <div id="fade-overlay" class="hidden"></div>
+    <div id="action-modal" class="hidden">
+      <div class="modal-content">
+        <div id="modal-icon">⏳</div>
+        <div id="modal-text">Eylem devam ediyor...</div>
+        <div id="modal-progress"><div id="modal-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- Ayarlar / Kayıt modalı -->
+    <div id="settings-modal" class="hidden">
+      <div class="modal-content settings-modal">
+        <div class="modal-header">
+          <span class="modal-title">⚙️ Ayarlar / Kayıt</span>
+          <button id="btn-close-settings" class="modal-close">✕</button>
+        </div>
+        <div class="settings-body">
+          <div class="settings-section">
+            <div class="settings-section-title">💾 Kayıt Slotları</div>
+            <div id="save-slots-list"></div>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section-title">🔄 Oyun Kontrolü</div>
+            <button id="btn-new-game-settings" class="settings-btn-full">🆕 Yeni Oyun</button>
+            <button id="btn-reset-game" class="settings-btn-full danger">🔄 Yeniden Başla (Sıfırla)</button>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section-title">ℹ️ Oyun Bilgisi</div>
+            <div class="settings-info" id="settings-info">Gün 1 • Saat 06:00 • Kamp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oyun Bitti / Kazanma -->
+    <div id="game-over" class="hidden">
+      <div class="modal-content">
+        <h1 id="game-over-title">Oyun Bitti</h1>
+        <p id="game-over-message"></p>
+        <button onclick="yeniOyun()">Yeniden Başla</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Başlangıç ekranı -->
+  <div id="start-screen">
+    <div class="start-card">
+      <h1>🌲 Orman Hayatta Kalma</h1>
+      <p class="start-desc">Derin, ıssız bir ormanda nemli toprağın üzerinde uyanıyorsun.<br>Yanında sönmüş bir işaret fişeği ve eşelenmiş bir sırt çantası var.</p>
+      <div class="start-buttons">
+        <button id="btn-new-game" class="start-btn primary">🎮 Yeni Oyun</button>
+        <button id="btn-load-game" class="start-btn">💾 Kayıtlı Oyunu Aç</button>
+      </div>
+      <div id="start-load-slots" class="load-slots hidden">
+        <div class="slot-row">
+          <button class="load-slot-btn" onclick="loadGameAndStart(1)">💾 Yükle 1</button>
+          <button class="load-slot-btn" onclick="loadGameAndStart(2)">💾 Yükle 2</button>
+          <button class="load-slot-btn" onclick="loadGameAndStart(3)">💾 Yükle 3</button>
+        </div>
+        <div id="start-slot-info" class="slot-info"></div>
+        <button id="btn-back-to-start" class="start-btn" style="margin-top:12px;">← Geri</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

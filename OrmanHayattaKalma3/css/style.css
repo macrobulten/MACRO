@@ -1,0 +1,17 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0a0a;color:#e8e8e8;font-family:Arial,sans-serif;}
+#ui{width:100vw;height:100vh;display:flex;flex-direction:column;}
+.map-container{position:relative;width:100%;height:60vh;background:#1b5e20;}
+.hud-panel{position:absolute;top:10px;left:10px;background:rgba(25,25,25,0.9);padding:10px;border-radius:8px;}
+.hud-row{display:flex;gap:15px;margin-bottom:8px;}
+.hud-label{color:#888;font-size:0.8em;}
+.hud-val{color:#fff;font-weight:bold;}
+.bottom-panels{display:flex;gap:10px;padding:10px;}
+.panel{flex:1;background:rgba(25,25,25,0.9);padding:10px;border-radius:8px;}
+.panel-title{font-weight:bold;color:#bb86fc;margin-bottom:8px;}
+#inventory-grid{display:flex;flex-wrap:wrap;gap:5px;}
+.chip{background:#2a2a2a;padding:5px 10px;border-radius:12px;font-size:0.8em;display:inline-block;}
+button.primary{background:#3a2a5a;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;}
+button.primary:hover{background:#4a3a6a;}
+.start-screen{position:fixed;inset:0;background:rgba(10,10,12,0.95);display:flex;align-items:center;justify-content:center;}
+.start-card{text-align:center;background:rgba(30,30,40,0.9);padding:40px 60px;border-radius:15px;}
+.start-card h1{margin:0 0 15px;color:#bb86fc;}

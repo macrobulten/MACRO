@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+  <symbol id="icon-wood" viewBox="0 0 16 16">
+    <rect x="2" y="2" width="4" height="12" fill="#8B4513"/>
+    <rect x="2" y="2" width="4" height="2" fill="#A0522D"/>
+    <rect x="2" y="12" width="4" height="2" fill="#A0522D"/>
+  </symbol>
+  <symbol id="icon-stone" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="6" fill="#7F8C8D"/>
+    <circle cx="8" cy="8" r="4" fill="#95A5A6"/>
+  </symbol>
+  <symbol id="icon-vines" viewBox="0 0 16 16">
+    <path d="M4 8 Q6 4 8 8 Q10 12 12 8" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="8" cy="8" r="1" fill="#2E7D32"/>
+  </symbol>
+  <symbol id="icon-fish" viewBox="0 0 16 16">
+    <ellipse cx="8" cy="8" rx="5" ry="3" fill="#2196F3"/>
+    <polygon points="13,8 16,5 16,11" fill="#2196F3"/>
+    <circle cx="6" cy="8" r="1" fill="#000"/>
+  </symbol>
+  <symbol id="icon-fire" viewBox="0 0 16 16">
+    <path d="M8 2 Q6 6 8 10 Q10 6 8 2" fill="#FF4500"/>
+    <path d="M8 4 Q7 7 8 10 Q9 7 8 4" fill="#FFA500"/>
+  </symbol>
+  <symbol id="icon-campfire" viewBox="0 0 16 16">
+    <rect x="6" y="12" width="4" height="4" fill="#5D4037"/>
+    <path d="M8 2 Q6 8 8 12 Q10 8 8 2" fill="#FF4500" opacity="0.9"/>
+  </symbol>
+  <symbol id="icon-shelter" viewBox="0 0 16 16">
+    <rect x="2" y="8" width="12" height="6" fill="#D2B48C"/>
+    <polygon points="2,8 8,2 14,8" fill="#8B4513"/>
+  </symbol>
+  <symbol id="icon-crown" viewBox="0 0 16 16">
+    <path d="M2 12 L4 8 L6 12 L8 8 L10 12 L12 8 L14 12 Z" fill="#FFD700"/>
+  </symbol>
+  <symbol id="icon-tent" viewBox="0 0 16 16">
+    <polygon points="2,12 8,4 14,12" fill="#D2B48C"/>
+    <rect x="2" y="12" width="12" height="4" fill="#CD853F"/>
+  </symbol>
+  <symbol id="icon-axe" viewBox="0 0 16 16">
+    <rect x="7" y="2" width="2" height="8" fill="#8B4513"/>
+    <rect x="9" y="8" width="5" height="3" fill="#7F8C8D"/>
+  </symbol>
+  <symbol id="icon-pickaxe" viewBox="0 0 16 16">
+    <line x1="8" y1="4" x2="8" y2="12" stroke="#7F8C8D" stroke-width="2"/>
+    <line x1="6" y1="6" x2="10" y2="10" stroke="#7F8C8D" stroke-width="2"/>
+  </symbol>
+  <symbol id="icon-bow" viewBox="0 0 16 16">
+    <path d="M4 8 Q2 4 2 8 Q2 12 4 8" fill="none" stroke="#8B4513" stroke-width="2"/>
+    <line x1="4" y1="8" x2="12" y2="8" stroke="#FFD700" stroke-width="1"/>
+  </symbol>
+  <symbol id="icon-shield" viewBox="0 0 16 16">
+    <path d="M8 2 C4 2 2 6 2 10 L8 16 L14 10 C14 6 12 2 8 2 Z" fill="#CF6679"/>
+  </symbol>
+  <symbol id="icon-heart" viewBox="0 0 16 16">
+    <path d="M8 14 C4 14 2 10 2 6 C2 4 4 2 8 2 C12 2 14 4 14 6 C14 10 12 14 8 14 Z" fill="#CF6679"/>
+  </symbol>
+  <symbol id="icon-heat" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="5" fill="#FF9800"/>
+  </symbol>
+  <symbol id="icon-water" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="5" fill="#2196F3"/>
+  </symbol>
+  <symbol id="icon-clock" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="6" fill="none" stroke="#BB86FC" stroke-width="2"/>
+    <line x1="8" y1="8" x2="8" y2="3" stroke="#BB86FC" stroke-width="2"/>
+  </symbol>
+  <symbol id="icon-tree" viewBox="0 0 16 16">
+    <rect x="7" y="10" width="2" height="6" fill="#5D4037"/>
+    <circle cx="8" cy="6" r="5" fill="#1B5E20"/>
+  </symbol>
+  <symbol id="icon-lake" viewBox="0 0 16 16">
+    <ellipse cx="8" cy="8" rx="7" ry="4" fill="#2196F3"/>
+  </symbol>
+  <symbol id="icon-sun" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="4" fill="#FFD700"/>
+  </symbol>
+  <symbol id="icon-moon" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="4" fill="#BB86FC"/>
+  </symbol>
+  <symbol id="icon-leaf" viewBox="0 0 16 16">
+    <path d="M2 8 Q8 2 14 8 Q8 14 2 8" fill="#4CAF50"/>
+  </symbol>
+</svg>
